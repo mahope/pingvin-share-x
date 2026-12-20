@@ -141,3 +141,5 @@ You're all set!
 #### Testing
 
 At the moment we only have system tests for the backend. To run these tests, run `npm run test:system` in the backend folder.
+
+The frontend has unit tests for the visitor statistics (self-hosted Umami, `frontend/src/utils/analytics.util.ts`), which scrub share ids and upload tokens from every URL, cut query strings down to `utm_*` and `ref`, and blank page titles before anything is sent. Run `npm test` in the frontend folder (Node 22.18 or newer).
