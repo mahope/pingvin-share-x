@@ -35,6 +35,7 @@ import i18nUtil, {
   BRANDED_LANGUAGES,
   LANGUAGE_COOKIE,
 } from "../utils/i18n.util";
+import { installLinkEvents } from "../utils/analytics.util";
 import userPreferences from "../utils/userPreferences.util";
 import Footer from "../components/footer/Footer";
 import { getDefaultConfig } from "../utils/defaultConfig.util";
@@ -214,6 +215,8 @@ function App({ Component, pageProps }: AppProps) {
   useEffect(() => {
     setRoute(router.pathname);
   }, [router.pathname]);
+
+  useEffect(() => installLinkEvents(), []);
 
   useEffect(() => {
     const interval = setInterval(

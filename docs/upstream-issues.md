@@ -59,5 +59,5 @@ Italian client read the Danish "Del" (share) button as "delete" and never upload
 ---
 
 Not reported upstream (fork-specific): restricting languages to da/en, the header language
-toggle, the Mahoje branding, Plausible tracking. The unused `User` import lint error is
+toggle, the Mahoje branding, Umami tracking. The unused `User` import lint error is
 already fixed on upstream `main`.

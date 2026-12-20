@@ -1,6 +1,12 @@
 import { createGetInitialProps } from "@mantine/next";
 import Document, { Head, Html, Main, NextScript } from "next/document";
-import { PLAUSIBLE_INIT, PLAUSIBLE_SCRIPT } from "../utils/analytics.util";
+import {
+  UMAMI_BEFORE_SEND,
+  UMAMI_BEFORE_SEND_NAME,
+  UMAMI_DOMAINS,
+  UMAMI_SCRIPT,
+  UMAMI_WEBSITE_ID,
+} from "../utils/analytics.util";
 
 const getInitialProps = createGetInitialProps();
 
@@ -28,8 +34,14 @@ export default class _Document extends Document {
           />
 
           <meta name="robots" content="noindex" />
-          <script async src={PLAUSIBLE_SCRIPT} />
-          <script dangerouslySetInnerHTML={{ __html: PLAUSIBLE_INIT }} />
+          <script dangerouslySetInnerHTML={{ __html: UMAMI_BEFORE_SEND }} />
+          <script
+            defer
+            src={UMAMI_SCRIPT}
+            data-website-id={UMAMI_WEBSITE_ID}
+            data-domains={UMAMI_DOMAINS}
+            data-before-send={UMAMI_BEFORE_SEND_NAME}
+          />
           <meta
             name="theme-color"
             content="#ffffff"
