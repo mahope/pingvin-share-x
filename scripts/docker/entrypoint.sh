@@ -21,5 +21,9 @@ PORT=3333 HOSTNAME=0.0.0.0 node frontend/server.js &
 # Run the backend server
 cd backend && ./node_modules/.bin/prisma migrate deploy && node dist/prisma/seed/config.seed.js && node dist/src/main
 
-# Wait for all processes to finish
-wait -n
+status=$?
+
+# Stop the container when the backend stops, so the restart policy can start it again.
+# The frontend and Caddy would otherwise keep it running without an API.
+echo "Backend stopped with status $status, stopping the container"
+exit "$status"
